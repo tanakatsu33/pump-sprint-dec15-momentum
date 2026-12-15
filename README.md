@@ -30,11 +30,13 @@ node <kit>/cli/makefun.mjs grade-local --kit <kit> --bot . --driver process
 | net PnL | +0.5205 SOL (return +5.2%) |
 | coins with a ≥0.01 SOL round trip | 105 (bar: 20) |
 | max drawdown | 3.1% (bar: 50%) |
-| top 3 coins | see the latest grade-local `top coins` line |
+| top 3 coins | 26% of the gains; +0.18 SOL without them |
+| at 2x fees | +0.245 SOL |
+| two executions | identical (L1 regrade reproduced byte for byte) |
 
 The four ~6 h slices of the dev window, each run from a fresh 10 SOL, all finish positive: +0.111, +0.196, +0.061 and +0.004 SOL, with 31–36 coins each.
 
-`--stress` rebuilds the window from blocks of other coins' flow, which scrambles each coin's own continuation, and that continuation is what both doors trade. On those copies the bot loses money (see the report in the commit history and session). Read the dev score as conditional on real per-coin momentum persisting near graduation, not as a forecast.
+`--stress` rebuilds the window from blocks of other coins' flow, which scrambles each coin's own continuation, and that continuation is what both doors trade. On 20 copies the bot loses money on every one: median −0.44 SOL, p10 −0.99, p90 −0.22. Most of that loss comes from the graduation door, which wins on dev (13 of 19 exits profitable) but mostly stops out on the copies. Read the dev score as conditional on real per-coin momentum persisting near graduation, not as a forecast.
 
 ---
 
